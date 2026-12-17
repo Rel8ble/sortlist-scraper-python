@@ -9,7 +9,7 @@ Who this is for: anyone who sells to agencies (white-label SEO, ads or dev work,
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -28,7 +28,7 @@ run = client.actor("rel8ble/sortlist-scraper").call(run_input={
     "minTeamSize": 10,
 })
 
-for a in client.dataset(run["defaultDatasetId"]).iterate_items():
+for a in client.dataset(run.default_dataset_id).iterate_items():
     print(a["name"][:35], "|", a["website"], "|", a["teamSize"], "|", a["city"], "|", a["founded"])
 ```
 

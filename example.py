@@ -79,7 +79,7 @@ def main():
         "requireWebsite": True,     # skipped agencies are not charged
         "maxReviewsPerAgency": 0,
     })
-    rows = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    rows = list(client.dataset(run.default_dataset_id).iterate_items())
     if not rows:
         print("No agencies returned. Check the directory URL.")
         return
